@@ -228,6 +228,10 @@ Both Pokemon games and the multiboot ROM that the adapter sends when no cartridg
 
 ⚠️ Clients must always set `maxPlayers` to `00`.
 
+🛜️ Bits `22-23` specify the RF channels to use. The default value `0` means the device will use two channels and dynamically switch between them. Specifying `01` forces the device to always use the lower channel (~2426.25Mhz) and `11` makes it use the higher channel (~2456.5MHz). The `10` value is forbidden (returns an error).
+
+⏲️ Bits `19-20` specify the client disconnect timer. Possible values, 0 to 3, represent times from 1 to 4 seconds respectively. Hosts will retransmit packets to clients until they ACK (see below) but once the timeout timer reaches zero the host will assume the client is gone. The `0x11` (SignalLevel) command returns a value that decreases from `0xFF` to `0` over the sepcified timeout (that is, it takes more or less time to reach zero depending on this timer).
+
 🛰️ Bits `8-15` specify the number of times the adapter would perform a transmission. The default is `0`, which means infinite retransmissions. Setting a value of `3` means: transmit once, and only retry two times if the other console didn't receive data. After the maximum number of transmissions is reached, the client is marked as _inactive_ and will appear on the extra parameter that the adapter sends (`0x99660128`) in the [waiting commands](#waiting).
 
 ⏲️ Bits `0-7` represent the timeout of the [waiting commands](#waiting). The default is _no timeout_ (`0`), but if this is set, the adapter will issue a `0x99660027` command after the timeout is reached. It's expressed in _frames_ (units of 16.6 ms).
